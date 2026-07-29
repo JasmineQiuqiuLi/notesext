@@ -1,0 +1,655 @@
+.aicn-message {
+  position: relative !important;
+}
+
+.aicn-toolbar {
+  align-items: center;
+  background: color-mix(in srgb, Canvas 94%, CanvasText 6%);
+  border: 1px solid color-mix(in srgb, CanvasText 16%, transparent);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  display: none;
+  gap: 4px;
+  padding: 4px;
+  position: absolute;
+  right: 10px;
+  top: 2px;
+  z-index: 30;
+}
+
+.aicn-message:hover > .aicn-toolbar {
+  display: flex;
+}
+
+.aicn-btn {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: CanvasText;
+  cursor: pointer;
+  display: inline-flex;
+  font: 600 12px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  height: 28px;
+  justify-content: center;
+  min-width: 28px;
+  padding: 0 7px;
+}
+
+.aicn-btn:hover,
+.aicn-btn:focus-visible {
+  background: color-mix(in srgb, Highlight 14%, transparent);
+  outline: none;
+}
+
+.aicn-mark {
+  background: #fff08a;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(122, 97, 0, 0.14);
+  color: inherit;
+  padding: 0 1px;
+}
+
+.aicn-note-mark {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: inset 0 -0.16em 0 rgba(35, 107, 92, 0.34);
+  color: inherit;
+  padding: 0 1px 1px;
+}
+
+.aicn-inline-note {
+  background: #236b5c;
+  border-radius: 999px;
+  color: white;
+  display: inline-flex;
+  font: 700 10px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin-left: 4px;
+  padding: 3px 5px;
+  vertical-align: 0.12em;
+}
+
+.aicn-selection-menu {
+  align-items: center;
+  background: #18211f;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  display: none;
+  gap: 4px;
+  padding: 4px;
+  position: fixed;
+  z-index: 2147483647;
+}
+
+.aicn-selection-menu-visible {
+  display: flex;
+}
+
+.aicn-selection-menu-measuring {
+  visibility: hidden;
+}
+
+.aicn-selection-menu .aicn-btn {
+  color: white;
+}
+
+.aicn-selection-menu .aicn-btn:hover,
+.aicn-selection-menu .aicn-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.aicn-note-editor {
+  background: Canvas;
+  border: 1px solid color-mix(in srgb, CanvasText 16%, transparent);
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+  display: none;
+  gap: 8px;
+  padding: 10px;
+  position: fixed;
+  width: 260px;
+  z-index: 2147483647;
+}
+
+.aicn-note-editor-visible {
+  display: grid;
+}
+
+.aicn-note-editor-input {
+  background: color-mix(in srgb, Canvas 96%, CanvasText 4%);
+  border: 1px solid color-mix(in srgb, CanvasText 18%, transparent);
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: CanvasText;
+  font: 13px/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 68px;
+  padding: 8px;
+  resize: vertical;
+  width: 100%;
+}
+
+.aicn-note-editor-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.aicn-note-editor-save,
+.aicn-note-editor-cancel {
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font: 700 12px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 28px;
+  padding: 0 10px;
+}
+
+.aicn-note-editor-save {
+  background: #236b5c;
+  color: white;
+}
+
+.aicn-note-editor-cancel {
+  background: color-mix(in srgb, CanvasText 8%, Canvas);
+  color: CanvasText;
+}
+
+.aicn-note-list {
+  border-left: 3px solid #2e7d6b;
+  color: color-mix(in srgb, CanvasText 82%, transparent);
+  display: grid;
+  gap: 6px;
+  font: 13px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin: 8px 0 0;
+  padding: 2px 0 2px 10px;
+}
+
+.aicn-note {
+  background: color-mix(in srgb, #2e7d6b 9%, Canvas);
+  border: 1px solid color-mix(in srgb, #2e7d6b 20%, transparent);
+  border-radius: 8px;
+  max-width: 62ch;
+  padding: 7px 9px;
+}
+
+.aicn-collapsed {
+  min-height: 38px !important;
+  overflow: hidden !important;
+  width: 100% !important;
+}
+
+.aicn-collapse-preview {
+  box-sizing: border-box;
+  color: CanvasText;
+  display: block;
+  font: inherit;
+  line-height: 1.45;
+  max-width: min(76ch, calc(100% - 72px));
+  overflow: hidden;
+  padding: 6px 72px 6px 0;
+  position: relative;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  z-index: 22;
+}
+
+.aicn-role-assistant > .aicn-collapse-preview {
+  align-self: flex-start;
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+}
+
+.aicn-role-user > .aicn-collapse-preview {
+  align-self: flex-end;
+  margin-left: auto;
+  margin-right: 0;
+  text-align: left;
+}
+
+.aicn-collapsed > :not(.aicn-toolbar):not(.aicn-collapse-preview) {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+.aicn-collapsed::after {
+  background: linear-gradient(to right, transparent, Canvas 42%);
+  bottom: 0;
+  content: "";
+  height: 54px;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  width: min(55%, 360px);
+  z-index: 20;
+}
+
+.aicn-collapsed > .aicn-toolbar {
+  z-index: 40;
+}
+
+.aicn-cheatsheet-launch {
+  background: #0b6fb3;
+  border: 0;
+  border-radius: 8px;
+  bottom: 18px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+  color: white;
+  cursor: pointer;
+  font: 800 13px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 42px;
+  padding: 0 16px;
+  position: fixed;
+  right: 18px;
+  z-index: 2147483600;
+}
+
+.aicn-cheatsheet-backdrop {
+  align-items: center;
+  background: rgba(6, 12, 18, 0.52);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 24px;
+  position: fixed;
+  z-index: 2147483601;
+}
+
+.aicn-cheatsheet-backdrop[hidden] {
+  display: none;
+}
+
+.aicn-cheatsheet-panel {
+  background: #f7f8fa;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+  color: #14211f;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  max-height: min(92vh, 980px);
+  max-width: 1180px;
+  overflow: hidden;
+  width: min(94vw, 1180px);
+}
+
+.aicn-cheatsheet-panel-head {
+  align-items: center;
+  background: white;
+  border-bottom: 1px solid #dbe4e1;
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 18px;
+}
+
+.aicn-cheatsheet-panel-head h2,
+.aicn-cheatsheet-panel-head p {
+  margin: 0;
+}
+
+.aicn-cheatsheet-panel-head h2 {
+  font-size: 19px;
+}
+
+.aicn-cheatsheet-panel-head p {
+  color: #5c6965;
+  font-size: 13px;
+}
+
+.aicn-cheatsheet-close {
+  background: #e9efed;
+  border: 0;
+  border-radius: 6px;
+  color: #17211f;
+  cursor: pointer;
+  font: 800 15px/1 system-ui, sans-serif;
+  height: 32px;
+  width: 32px;
+}
+
+.aicn-cheatsheet-controls {
+  background: white;
+  border-bottom: 1px solid #dbe4e1;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 160px minmax(160px, 1fr) minmax(220px, 1.5fr) 160px;
+  padding: 14px 18px;
+}
+
+.aicn-cheatsheet-controls label {
+  display: grid;
+  gap: 5px;
+}
+
+.aicn-cheatsheet-controls span {
+  color: #53615d;
+  font: 700 12px/1 system-ui, sans-serif;
+}
+
+.aicn-cheatsheet-controls input,
+.aicn-cheatsheet-controls select,
+.aicn-cheatsheet-controls textarea {
+  border: 1px solid #cbd9d5;
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: #17211f;
+  font: 13px/1.35 system-ui, sans-serif;
+  min-height: 34px;
+  padding: 7px 9px;
+  width: 100%;
+}
+
+.aicn-cheatsheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  grid-column: 1 / -1;
+}
+
+.aicn-cheatsheet-actions button {
+  background: #236b5c;
+  border: 0;
+  border-radius: 7px;
+  color: white;
+  cursor: pointer;
+  font: 800 13px/1 system-ui, sans-serif;
+  min-height: 34px;
+  padding: 0 12px;
+}
+
+.aicn-cheatsheet-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.aicn-cheatsheet-status {
+  color: #53615d;
+  font-size: 13px;
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.aicn-cheatsheet-status-error {
+  color: #a13d24;
+}
+
+.aicn-cheatsheet-preview-wrap {
+  overflow: auto;
+  padding: 18px;
+}
+
+.aicn-cheatsheet-empty {
+  align-items: center;
+  background: white;
+  border: 1px dashed #b7c7c2;
+  border-radius: 8px;
+  color: #53615d;
+  display: flex;
+  justify-content: center;
+  min-height: 280px;
+}
+
+.aicn-sheet {
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.18);
+  box-sizing: border-box;
+  color: #111827;
+  margin: 0 auto;
+  max-width: 1060px;
+  min-height: 720px;
+  padding: 18px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.aicn-sheet * {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.aicn-sheet-hero {
+  margin-bottom: 14px;
+}
+
+.aicn-sheet-brand {
+  font: 900 12px/1 system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.aicn-sheet h1 {
+  font: 900 32px/1.05 system-ui, sans-serif;
+  margin: 2px 0 4px;
+}
+
+.aicn-sheet-subtitle,
+.aicn-sheet-summary {
+  margin: 4px 0;
+}
+
+.aicn-sheet-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.aicn-sheet-section {
+  break-inside: avoid;
+  border: 1px solid #b9c9d8;
+  overflow: hidden;
+}
+
+.aicn-sheet-section h2 {
+  font: 900 13px/1 system-ui, sans-serif;
+  margin: 0;
+  padding: 7px 9px;
+  text-transform: uppercase;
+}
+
+.aicn-sheet-item {
+  break-inside: avoid;
+  padding: 7px 9px;
+}
+
+.aicn-sheet-item:nth-child(even) {
+  background: rgba(0, 0, 0, 0.045);
+}
+
+.aicn-sheet-item h3 {
+  font: 900 12px/1.2 system-ui, sans-serif;
+  margin: 0 0 4px;
+}
+
+.aicn-sheet-item p,
+.aicn-sheet-item li {
+  font: 11px/1.32 system-ui, sans-serif;
+  margin: 0 0 4px;
+}
+
+.aicn-sheet-item ul {
+  margin: 4px 0 0 16px;
+  padding: 0;
+}
+
+.aicn-sheet pre {
+  border: 1px solid rgba(0, 0, 0, 0.13);
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+  padding: 6px;
+  white-space: pre-wrap;
+}
+
+.aicn-sheet code {
+  font: 10px/1.35 Consolas, Monaco, monospace;
+}
+
+.aicn-math-inline {
+  align-items: baseline;
+  display: inline-flex;
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+  gap: 1px;
+  white-space: nowrap;
+}
+
+.aicn-math-display,
+.aicn-math-block-wrap {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+  padding: 6px;
+}
+
+.aicn-math-display {
+  text-align: center;
+}
+
+.aicn-frac {
+  display: inline-grid;
+  grid-template-rows: auto auto;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.aicn-frac-num {
+  border-bottom: 1px solid currentColor;
+  padding: 0 2px;
+}
+
+.aicn-frac-den {
+  padding: 0 2px;
+}
+
+.aicn-sqrt {
+  border-top: 1px solid currentColor;
+  padding-left: 2px;
+}
+
+.aicn-radical {
+  align-items: stretch;
+  display: inline-flex;
+}
+
+.aicn-overline {
+  border-top: 1px solid currentColor;
+  display: inline-block;
+  line-height: 1;
+  padding: 0 1px;
+}
+
+.aicn-hat {
+  display: inline-block;
+  position: relative;
+}
+
+.aicn-hat::before {
+  content: "^";
+  font-size: 0.8em;
+  left: 50%;
+  line-height: 1;
+  position: absolute;
+  top: -0.8em;
+  transform: translateX(-50%);
+}
+
+.aicn-sheet-tags span {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  display: inline-block;
+  font: 800 9px/1 system-ui, sans-serif;
+  margin: 3px 4px 0 0;
+  padding: 3px 6px;
+}
+
+.aicn-sheet-blue-table {
+  background: white;
+}
+
+.aicn-sheet-blue-table .aicn-sheet-hero {
+  border-bottom: 5px solid #6cb5ee;
+  color: #0875c9;
+}
+
+.aicn-sheet-blue-table .aicn-sheet-section h2 {
+  background: #6cb5ee;
+  color: #133b60;
+  text-align: center;
+}
+
+.aicn-sheet-blue-table .aicn-sheet-item:nth-child(odd) {
+  background: #eef7ff;
+}
+
+.aicn-sheet-blue-table .aicn-sheet-item:nth-child(even) {
+  background: #cae4f9;
+}
+
+.aicn-sheet-dark-poster {
+  background: #111;
+  color: #f7f2df;
+}
+
+.aicn-sheet-dark-poster .aicn-sheet-hero {
+  border-bottom: 6px solid #f0c64f;
+}
+
+.aicn-sheet-dark-poster .aicn-sheet-section {
+  background: #151515;
+  border-color: #3a3325;
+}
+
+.aicn-sheet-dark-poster .aicn-sheet-section h2 {
+  color: #f4c84e;
+}
+
+.aicn-sheet-dark-poster .aicn-sheet-item:nth-child(even) {
+  background: #202020;
+}
+
+.aicn-sheet-dark-poster pre {
+  background: #070707;
+  border-color: #3c3c3c;
+  color: #f9e7a1;
+}
+
+.aicn-sheet-code-grid {
+  background: #07526e;
+  color: white;
+}
+
+.aicn-sheet-code-grid .aicn-sheet-section {
+  background: #f8fbfc;
+  border-color: #063b50;
+  color: #102027;
+}
+
+.aicn-sheet-code-grid .aicn-sheet-section h2 {
+  background: #ff8a00;
+  color: #111;
+  text-align: center;
+}
+
+.aicn-sheet-code-grid pre {
+  background: #eef5f7;
+}
+
+.aicn-print-frame {
+  border: 0;
+  height: 1px;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  width: 1px;
+}
+
+@media (max-width: 900px) {
+  .aicn-cheatsheet-controls,
+  .aicn-sheet-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Chat Notes Options</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>AI Chat Notes</h1>
+        <p>Local storage is automatic. Folder backup is optional and requires your browser permission.</p>
+      </header>
+
+      <section>
+        <h2>Storage</h2>
+        <dl>
+          <div>
+            <dt>Saved conversations</dt>
+            <dd id="conversationCount">-</dd>
+          </div>
+          <div>
+            <dt>Approximate extension storage</dt>
+            <dd id="storageUsage">-</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Backup</h2>
+        <div class="controls">
+          <button id="exportAll" type="button">Export JSON</button>
+          <label class="fileButton">
+            Import JSON
+            <input id="importFile" type="file" accept="application/json,.json">
+          </label>
+          <button id="chooseFolder" type="button">Choose Backup Folder</button>
+          <button id="writeFolderBackup" type="button">Write Folder Backup</button>
+        </div>
+        <p id="folderStatus">No backup folder selected.</p>
+      </section>
+
+      <section>
+        <h2>Settings</h2>
+        <label class="check">
+          <input id="autoFileBackup" type="checkbox">
+          Update folder backup when using this options page
+        </label>
+      </section>
+
+      <section>
+        <h2>Shortcuts</h2>
+        <p class="hint">These shortcuts work inside supported chat pages when a message or selected text is active.</p>
+        <div class="shortcutGrid">
+          <label>
+            <span>Highlight</span>
+            <button class="shortcutCapture" id="shortcutHighlight" type="button" data-action="highlight"></button>
+          </label>
+          <button class="shortcutClear" type="button" data-action="highlight">Clear</button>
+          <label>
+            <span>Note</span>
+            <button class="shortcutCapture" id="shortcutNote" type="button" data-action="note"></button>
+          </label>
+          <button class="shortcutClear" type="button" data-action="note">Clear</button>
+          <label>
+            <span>Fold</span>
+            <button class="shortcutCapture" id="shortcutFold" type="button" data-action="fold"></button>
+          </label>
+          <button class="shortcutClear" type="button" data-action="fold">Clear</button>
+        </div>
+        <div class="controls shortcutControls">
+          <button id="resetShortcuts" type="button">Reset Shortcuts</button>
+        </div>
+        <p id="shortcutWarning" class="warning"></p>
+      </section>
+
+      <p id="status" role="status"></p>
+    </main>
+
+    <script src="shared/storage.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "AI Chat Notes & Highlights",
+  "description": "Add local notes, highlights, and collapsible message controls to AI chat conversations.",
+  "version": "0.1.0",
+  "permissions": ["storage", "downloads", "unlimitedStorage", "activeTab"],
+  "host_permissions": ["https://chatgpt.com/*"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "AI Chat Notes",
+    "default_popup": "src/popup.html"
+  },
+  "options_page": "src/options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["src/shared/storage.js", "src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
